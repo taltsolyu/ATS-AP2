@@ -1,0 +1,23 @@
+test_name: Deve listar produtos com sucesso
+
+stages:
+  - name: GET /produtos
+    request:
+      url: http://localhost:5000/produtos
+      method: GET
+    response:
+      status_code: 200
+      json:
+        produtos:
+          - id: 1
+            nome: "Teclado Mecânico"
+            preco: 250.0
+            estoque: !anything
+          - id: 2
+            nome: "Mouse Gamer"
+            preco: 150.0
+            estoque: !anything
+          - id: 3
+            nome: "Caneca Geek"
+            preco: 45.0
+            estoque: !anything
